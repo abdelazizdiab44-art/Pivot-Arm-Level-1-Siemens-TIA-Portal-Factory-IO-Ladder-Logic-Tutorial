@@ -1,3 +1,16 @@
+
+<p align="center">
+  <img src="IMAGE.png" alt="Pivot Arm Project Cover" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/FN145Dz5Rxc">
+    <strong>▶ Watch the Full Project Video on YouTube</strong>
+  </a>
+</p>
+
+---
+
 # Pivot Arm | Factory I/O + Siemens TIA Portal
 
 > **Level 1 PLC project** — a hands-on tutorial for controlling a simulated pivot arm with ladder logic.
@@ -8,11 +21,11 @@
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 ![Pivot Arm scene in Factory I/O](docs/images/factoryio-scene.png)
-<!-- TODO: add a screenshot or GIF of the running scene -->
 
 ## Table of contents
 
 - [Project overview](#project-overview)
+- [Project video](#project-video)
 - [Requirements](#requirements)
 - [Repository contents](#repository-contents)
 - [Getting started](#getting-started)
@@ -30,7 +43,19 @@
 
 This project controls a **pivot-arm mechanism** in a Factory I/O scene using ladder logic written in Siemens TIA Portal. It is a Level 1 exercise: you connect simulated sensors and actuators to PLC inputs and outputs, then program how the arm responds to start/stop commands and position feedback.
 
-**What the arm does:** `<describe in one or two sentences, e.g. "pivots from position A to position B when a part is detected, then returns to home">`
+**What the arm does:** ` <describe in one or two sentences, e.g. "pivots from position A to position B when a part is detected, then returns to home"> `
+
+## Project video
+
+Watch the complete project demonstration on YouTube.
+
+<p align="center">
+  <a href="https://youtu.be/FN145Dz5Rxc">
+    <strong>▶ Watch Pivot Arm Project on YouTube</strong>
+  </a>
+</p>
+
+[Watch the full video](https://youtu.be/FN145Dz5Rxc)
 
 ## Requirements
 
@@ -47,6 +72,7 @@ This project controls a **pivot-arm mechanism** in a Factory I/O scene using lad
 
 | Path | Purpose |
 |---|---|
+| `IMAGE.png` | Main project cover image |
 | `Pivot Arm.factoryio` | Factory I/O scene |
 | `Pivot Arm/` | Siemens TIA Portal project (`.ap##` archive or project folder) |
 | `docs/images/` | Screenshots and GIFs used in this README |
@@ -69,22 +95,29 @@ The tag names in Factory I/O match the PLC addresses listed in the [I/O address 
 ```mermaid
 flowchart LR
     O([Operator / simulation event]) --> S
+
     subgraph SIM[FACTORY I/O · SIMULATION]
         S[Pivot arm and simulated devices]
     end
+
     subgraph PLC[SIEMENS · TIA PORTAL]
         L[Ladder logic and control decisions]
     end
+
     S -->|Sensor states · PLC inputs| L
     L -->|Actuator commands · PLC outputs| S
+
     classDef event fill:#F7F4F0,stroke:#D27961,color:#202A32,stroke-width:2px;
     classDef scene fill:#E8F0EF,stroke:#557C78,color:#202A32,stroke-width:2px;
     classDef logic fill:#EAF0F4,stroke:#718895,color:#202A32,stroke-width:2px;
+
     class O event;
     class S scene;
     class L logic;
+
     style SIM fill:#F5F8F7,stroke:#557C78,stroke-width:1.5px,color:#202A32
     style PLC fill:#F5F7F9,stroke:#718895,stroke-width:1.5px,color:#202A32
+
     linkStyle 0 stroke:#D27961,stroke-width:2px
     linkStyle 1 stroke:#557C78,stroke-width:2.5px
     linkStyle 2 stroke:#718895,stroke-width:2.5px
@@ -127,12 +160,19 @@ The addresses above are an example layout. Replace them with the real ones from 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
+
     Idle --> Pivoting: Start AND arm at home AND part present
+
     Pivoting --> AtTarget: Arm at target sensor
+
     AtTarget --> Returning: Dwell time elapsed
+
     Returning --> Idle: Arm at home sensor
+
     Pivoting --> Stopped: Stop
+
     Returning --> Stopped: Stop
+
     Stopped --> Idle: Reset
 ```
 
@@ -149,11 +189,10 @@ stateDiagram-v2
 ## Ladder logic
 
 ![Main ladder logic in TIA Portal](docs/images/ladder-main.png)
-<!-- TODO: add a screenshot of OB1 / main network -->
 
 | Block | Role |
 |---|---|
-| `OB1 (Main)` | `<cyclic call of the sequence>` |
+| `OB1 (Main)` | ` <cyclic call of the sequence> ` |
 | `<FC/FB name>` | `<sequence / state machine>` |
 | `<Tag table>` | `<I/O and internal tags>` |
 
